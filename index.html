@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لأغلى حد عندي</title>
+    <style>
+        /* تنسيق الخلفية والشكل العام */
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            /* خلفية متدرجة شكلها حلو */
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .container {
+            background-color: rgba(255, 255, 255, 0.9); /* خلفية بيضاء شفافة */
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        h1 { color: #333; margin-bottom: 30px; font-size: 28px; }
+
+        .buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; margin-top: 20px; align-items: center; }
+
+        button {
+            padding: 12px 24px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            border-radius: 50px; /* زراير مدورة */
+            transition: all 0.3s ease;
+        }
+
+        .yes-button { background-color: #ff6b81; color: white; box-shadow: 0 4px 15px rgba(255, 107, 129, 0.4); }
+        .yes-button:hover { background-color: #ff4757; transform: translateY(-3px); }
+
+        .no-button { background-color: #a4b0be; color: white; }
+        .no-button:hover { background-color: #747d8c; }
+
+        /* تنسيق النتيجة (لما توافق) */
+        #result-content { display: none; /* مخفي في الأول */ }
+        #result-content h2 { color: #ff6b81; font-size: 24px; }
+        .hug-image {
+            width: 100%;
+            max-width: 300px;
+            border-radius: 15px;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* شاشة الباسوورد */
+        #password-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #fff; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; z-index: 100;
+        }
+        #password-screen input { padding: 10px; margin: 10px; border: 1px solid #ddd; border-radius: 5px; }
+        #password-screen button { background-color: #2ed573; color: white; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+    <div id="password-screen">
+        <h2>ادخل كلمة السر</h2>
+        <input type="password" id="pass-input" placeholder="الباسوورد هنا...">
+        <button onclick="checkPassword()">دخول</button>
+    </div>
+
+
+    <div class="container">
+        
+        <div id="question-box">
+            <h1 id="question">هل انتي موافقه تكملي معايا؟ 🥺</h1>
+            <div class="buttons">
+                <button class="yes-button" onclick="handleYesClick()">أيوه طبعاً</button>
+                <button class="no-button" onclick="handleNoClick()">لأ</button>
+            </div>
+        </div>
+
+        <div id="result-content">
+            <h2>كنت عارف إنك هتقولي كده! ❤️</h2>
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExajNzbW8wdW5vbTZ4Z2ZnbDZnZTZ4Z2ZnbDZnZTZ4Z2ZnbDZnZSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/PHZ7v9tfQu0o0/giphy.gif" alt="حضن" class="hug-image">
+        </div>
+
+    </div>
+
+    <script>
+        // ============ إعدادات الباسوورد ============
+        function checkPassword() {
+            const pass = document.getElementById('pass-input').value;
+            // غير '123' للباسوورد اللي تحبه
+            if (pass === '123') {
+                document.getElementById('password-screen').style.display = 'none';
+            } else {
+                alert('الباسوورد غلط!');
+            }
+        }
+
+        // ============ منطق اللعبة ============
+        
+        // الرسايل بالترتيب اللي طلبته
+        const messages = [
+            "متاكدة؟ 🤔",
+            "طب فكر تاني.. 🥺",
+            "اخر كلام؟ 😭"
+        ];
+        let messageIndex = 0;
+
+        function handleNoClick() {
+            const noButton = document.querySelector(".no-button");
+            const yesButton = document.querySelector(".yes-button");
+            
+            // تغيير نص زرار "لأ"
+            noButton.textContent = messages[messageIndex];
+            // عشان يلف ويعيد الرسايل لو خلصت
+            messageIndex = (messageIndex + 1) % messages.length;
+
+            // تكبير زرار "أيوه" عشان يزن عليها
+            const currentSize = parseFloat(window.getComputedStyle(yesButton).fontSize);
+            yesButton.style.fontSize = `${currentSize * 1.3}px`; // بيكبر بنسبة 1.3 كل مرة
+        }
+
+        function handleYesClick() {
+            // نخفي صندوق السؤال والزراير
+            document.getElementById('question-box').style.display = 'none';
+            // نظهر صندوق النتيجة والصورة
+            document.getElementById('result-content').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
